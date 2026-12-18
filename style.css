@@ -1,116 +1,64 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f0f2f5;
-    padding: 20px;
+:root {
+    font: 1rem/1.5 system-ui, sans-serif;
+    color: #1e3733;
+    background: #f2f1e9;
+    --pine: #17564c;
+    --rule: #d6dbd3;
 }
 
+* { box-sizing: border-box; }
+body, h1, h2, ul, blockquote { margin: 0; }
+body { padding: clamp(12px, 5vw, 64px) 12px; }
 .main-container {
-    background-color: white;
-    width: 400px;
-    margin: 0 auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    max-width: 36rem;
+    margin: auto;
+    background: #fffef9;
+    padding: clamp(16px, 5vw, 42px);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
 }
 
-h1 {
-    text-align: center;
-    color: #333;
-}
-
-.nav-buttons {
-    display: flex;
-    justify-content: space-around;
-    margin-bottom: 20px;
-}
-
-.nav-buttons button {
-    padding: 10px 20px;
+h1, h2, blockquote, textarea { font-family: Georgia, serif; }
+h1 { font-size: clamp(30px, 7vw, 42px); letter-spacing: -.04em; line-height: 1.15; }
+h1 span { display: inline-block; color: var(--pine); font-size: 1.5em; vertical-align: -.18em; line-height: .6; }
+h2 { font-size: 1.25rem; }
+.hint { color: #526862; font-size: .875rem; font-weight: 400; }
+#shortcut { text-align: center; margin-bottom: 0; }
+button, input, textarea { color: inherit; font: inherit; }
+button {
+    background: transparent;
+    border: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: var(--pine);
+    font-weight: 600;
     cursor: pointer;
-    background-color: #ddd;
-    border: none;
-    border-radius: 5px;
 }
-
-.nav-buttons button:hover {
-    background-color: #ccc;
-}
-
-input,
-textarea {
-    width: 90%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
-
-.save-btn {
-    background-color: dodgerblue;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
+button:hover { background: #e4eee8; }
+:focus-visible { outline: 3px solid #226f92; outline-offset: 3px; }
+.nav-buttons { display: grid; grid-template-columns: 1fr 1fr; margin: 24px 0; border-bottom: 1px solid var(--rule); }
+.nav-buttons button { border-radius: 0; border-bottom: 3px solid transparent; font-size: .94rem; padding: 9px 2px; }
+.nav-buttons [aria-pressed="true"] { border-color: var(--pine); background: #eaf2ec; }
+#message:empty { display: none; }
+#message { color: var(--pine); font-weight: 500; }
+#message.error, .delete-all-btn, .btn-delete { color: #9d372e; }
+label { display: block; font-weight: 650; }
+input, textarea {
+    margin: 6px 0 16px;
+    padding: 12px;
     width: 100%;
-    font-size: 16px;
+    background: white;
+    border: 1px solid #8b9f99;
+    border-radius: 6px;
 }
-
-.save-btn:hover {
-    background-color: royalblue;
-}
-
-.delete-all-btn {
-    background-color: tomato;
-    color: white;
-    border: none;
-    padding: 5px 10px;
-    border-radius: 3px;
-    cursor: pointer;
-    float: right;
-    margin-bottom: 10px;
-}
-
-ul {
-    list-style-type: none;
-    padding: 0;
-    clear: both;
-}
-
-li {
-    background-color: #f9f9f9;
-    border: 1px solid #ddd;
-    margin-bottom: 10px;
-    padding: 10px;
-    border-radius: 5px;
-}
-
-.author-text {
-    font-weight: bold;
-    color: #555;
-    font-size: 14px;
-}
-
-.quote-text {
-    font-style: italic;
-    margin: 5px 0;
-    display: block;
-}
-
-.btn-group {
-    margin-top: 10px;
-}
-
-/* Classes used for identifying buttons in JS */
-.action-btn {
-    padding: 5px 10px;
-    font-size: 12px;
-    cursor: pointer;
-    margin-right: 5px;
-}
-
-.btn-delete {
-    background-color: tomato;
-    color: white;
-    border: none;
-}
+textarea { font: 1.15rem/1.55 Georgia, serif; resize: vertical; }
+.save-btn { width: 100%; color: white; background: var(--pine); margin-top: 6px; }
+.save-btn:hover { background: #123e38; }
+.list-heading, .btn-group { display: flex; align-items: center; flex-wrap: wrap; }
+.list-heading { justify-content: space-between; }
+ul { list-style: none; padding: 0; }
+li { border-top: 1px solid var(--rule); padding-top: 18px; overflow-wrap: anywhere; }
+li p { color: #526862; margin: 8px 0 2px; }
+blockquote { white-space: pre-wrap; font-size: 1.25rem; }
+.btn-group { font-size: .9rem; margin: 0 0 8px -12px; }

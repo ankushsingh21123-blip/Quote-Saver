@@ -1,44 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Quote Project</title>
+    <title>Quote Saver · A notebook in your browser</title>
+    <meta name="description" content="Save, edit and copy quotations in a personal browser notebook. No account or server required.">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <div class="main-container">
-        <h1>Simple Quote Saver</h1>
-
+    <main class="main-container">
+        <h1><span aria-hidden="true">“</span> Quote Saver</h1>
+        <p class="hint">Quotes stay in this browser. Clearing site data removes them.</p>
         <div class="nav-buttons">
-            <button id="btn-show-add">Add New Quote</button>
-            <button id="btn-show-list">View My Quotes</button>
+            <button id="btn-show-add" aria-controls="add-section" aria-pressed="true">New quote</button>
+            <button id="btn-show-list" aria-controls="list-section" aria-pressed="false">Saved quotes</button>
         </div>
-
-        <hr>
-
-        <div id="add-section">
-            <h3>Add a New Quote</h3>
-            <input type="text" id="input-author" placeholder="Author Name">
-            <br><br>
-            <textarea id="input-quote" rows="5" placeholder="Write the quote here..."></textarea>
-            <br><br>
-            <button id="btn-save" class="save-btn">Save to LocalStorage</button>
-        </div>
-
-        <div id="list-section" style="display: none;">
-            <h3>Saved Quotes</h3>
-            <button id="btn-delete-all" class="delete-all-btn">Delete All</button>
-
+        <p id="message" role="status" aria-atomic="true"></p>
+        <form id="add-section">
+            <label for="input-quote">Quote</label>
+            <textarea id="input-quote" rows="5" required placeholder="Write a line you want to remember…" aria-describedby="shortcut"></textarea>
+            <label for="input-author">Author <span class="hint">(optional)</span></label>
+            <input type="text" id="input-author" placeholder="Unknown">
+            <button id="btn-save" class="save-btn" type="submit">Save quote</button>
+            <p id="shortcut" class="hint">Press Ctrl + Enter or ⌘ + Enter to save.</p>
+        </form>
+        <section id="list-section" hidden>
+            <div class="list-heading">
+                <h2 id="count">Saved quotes</h2>
+                <button id="btn-delete-all" class="delete-all-btn">Delete all</button>
+            </div>
+            <p id="empty">Your notebook is empty. Choose New quote to save a line.</p>
             <ul id="my-list"></ul>
-        </div>
-
-    </div>
-
+        </section>
+    </main>
     <script src="script.js"></script>
 </body>
-
 </html>
